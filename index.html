@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>💘 Lluvia de Amor 💘</title>
+
+<style>
+  body {
+    margin: 0;
+    background: #ffdee9;
+    background: linear-gradient(45deg, #ffdee96f, #b5fffcc5);
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Segoe UI", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  /* 🌫 blur SOLO del fondo */
+  #fondo-blur {
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    filter: none;
+    z-index: 0;
+    transition: filter .6s ease;
+  }
+  #fondo-blur.blur-activo {
+    filter: blur(7px) brightness(0.9);
+  }
+
+  /* 🌹 emojis que caen */
+  .love {
+    position: absolute;
+    top: -10vh;
+    font-size: 30px;
+    animation: fall linear forwards;
+    opacity: .9;
+    z-index: 2;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg) scale(.8); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg) scale(1.4); opacity: 0; }
+  }
+
+  /* 💞 texto flotante en cada click */
+  .click-text {
+    position: absolute;
+    color: #d6285f;
+    font-size: 26px;
+    font-weight: bold;
+    animation: float 1.5s ease forwards;
+    pointer-events: none;
+    z-index: 3;
+  }
+  @keyframes float {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+  }
+
+  /* 🎀 botón romántico */
+  button {
+    position: relative;
+    z-index: 5;
+    padding: 14px 30px;
+    font-size: 22px;
+    border: none;
+    border-radius: 50px;
+    background: rgba(255,255,255,0.7);
+    color: #d6285f;
+    font-weight: 600;
+    backdrop-filter: blur(7px);
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 15px rgba(255,255,255,0.8);
+  }
+
+  /* 💗 titulo en el centro */
+  #titulo {
+    position: absolute;
+    font-size: 50px;
+    color: #d6285f;
+    top: 15%;
+    z-index: 4;
+    font-weight: bold;
+    text-shadow: 0 0 8px #ffffffcc;
+  }
+</style>
+</head>
+
+<body>
+<div id="fondo-blur"></div>
+
+
+<button id="amorBtn">💞 Lluvia de amor 💞</button>
+
+<script>
+const fondo = document.getElementById("fondo-blur");
+const btn = document.getElementById("amorBtn");
+
+let intensidad = 15;
+
+// 🌺 emojis románticos
+const simbolos = ["💗","💋","🌸","❤️","🌷","💞","😘","💐","💕","🌹","💝"];
+
+function crearElemento() {
+  const el = document.createElement("div");
+  el.className = "love";
+  el.innerText = simbolos[Math.floor(Math.random() * simbolos.length)];
+  el.style.left = Math.random() * window.innerWidth + "px";
+  el.style.animationDuration = (3 + Math.random() * 4) + "s"; // velocidad variada
+  document.body.appendChild(el);
+
+  // eliminar al terminar animación
+  setTimeout(() => el.remove(), 8000);
+}
+
+function crearTextoClick(x, y) {
+  const t = document.createElement("div");
+  t.className = "click-text";
+  t.innerHTML = "💘 Amor 💘";
+  t.style.left = x + "px";
+  t.style.top = y + "px";
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 1500);
+}
+
+btn.onclick = (e) => {
+  fondo.classList.add("blur-activo");
+  for (let i = 0; i < intensidad; i++) crearElemento();
+  crearTextoClick(e.clientX, e.clientY);
+  intensidad += 5;
+};
+</script>
+
+</body>
+</html>
